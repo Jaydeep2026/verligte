@@ -29,7 +29,6 @@ export default function Preloader({ onExit, onComplete }) {
       const letters = q('.logo__letter svg')
       const tagline = q('.logo__tag svg')
       const dot = q('.logo__dot')
-      const glow = q('.logo__glow')
       const progress = q('.pl__progress')
       const bar = q('.pl__progress i')
 
@@ -76,8 +75,6 @@ export default function Preloader({ onExit, onComplete }) {
         .to(letters, { yPercent: 0, duration: 0.75, ease: 'power4.out', stagger: 0.08 }, 0.6)
 
         .to(dot, { yPercent: 0, duration: 0.7, ease: 'power2.in' }, 1.95)
-        .to(glow, { opacity: 1, duration: 0.5, ease: 'power1.out' }, 2.1)
-        .to(glow, { opacity: 0, duration: 0.45, ease: 'power1.in' }, 2.7)
         .to(dot, { scaleX: 1.14, scaleY: 0.86, duration: 0.09, ease: 'power1.out' }, 2.65)
         .to(dot, { scaleX: 1, scaleY: 1, duration: 0.45, ease: 'power3.out' }, 2.74)
 

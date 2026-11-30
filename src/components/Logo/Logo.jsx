@@ -99,10 +99,6 @@ export default function Logo({ tagline = true, draggable = false, className = ''
         onPointerUp={handleUp}
         onPointerCancel={handleUp}
       >
-        <span
-          className="logo__glow"
-          style={{ background: `radial-gradient(circle, ${DOT.fill}8c, ${DOT.fill}00 65%)` }}
-        />
         <Shape piece={DOT} />
       </div>
     </div>

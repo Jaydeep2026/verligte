@@ -1,9 +1,10 @@
 .hero {
   position: relative;
   min-height: 100svh;
-  padding: var(--pad);
+  padding: 7.5rem var(--pad) var(--pad);
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 2.5rem;
 }
 
 .hero__bg {
@@ -50,24 +51,32 @@
 .hero__intro {
   position: relative;
   z-index: 1;
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
   justify-self: end;
-  margin-top: 5.5rem;
-  max-width: 28.75rem;
+  margin: 0;
   text-align: right;
-  font-size: clamp(0.8125rem, 1.3vw, 1.125rem);
-  line-height: 1.75;
-  color: #4d4d49;
+  font-size: clamp(1.25rem, 2.8vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #5f5f5b;
 }
 
-.hero__word {
+.hero__line {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero__art {
   position: relative;
-  z-index: 5;
+  z-index: 1;
+  grid-column: 1;
+  grid-row: 1;
   align-self: end;
-  font-weight: inherit;
-}
-
-.hero__logo {
-  width: clamp(18.75rem, 68vw, 62.5rem);
+  width: 100%;
 }
 
 .hero__badge {
@@ -78,9 +87,62 @@
   color: var(--text);
 }
 
-@media (max-width: 700px) {
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    row-gap: 2.5rem;
+    padding-top: 6rem;
+  }
+
+  .hero__intro {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    margin-top: 0;
+    max-width: none;
+    text-align: left;
+  }
+
+  .hero__art {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
+
   .hero__badge {
     position: static;
-    margin-top: 1rem;
+    grid-column: 1;
+    grid-row: 3;
+    align-self: end;
+  }
+}
+
+.hero__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hero__char {
+  position: relative;
+}
+
+.hero__char.is-cursor::after {
+  content: "";
+  position: absolute;
+  top: 0.12em;
+  right: -0.12em;
+  width: 0.07em;
+  height: 0.8em;
+  background: var(--accent);
+}
+
+.hero__char.is-idle::after {
+  animation: caret 0.8s steps(1) infinite;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
   }
 }

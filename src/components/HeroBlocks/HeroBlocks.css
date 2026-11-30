@@ -1,0 +1,11 @@
+.blocks {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.blocks__line {
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+}
