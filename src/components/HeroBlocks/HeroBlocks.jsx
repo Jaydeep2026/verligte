@@ -39,11 +39,20 @@ export default function HeroBlocks({ revealed, onDone }) {
 
   useLayoutEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) return undefined
+    if (reduce) {
+      root.current.classList.add('is-ready')
+      return undefined
+    }
 
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(root)
-      const tl = gsap.timeline({ paused: true, onComplete: () => finished.current?.() })
+      const tl = gsap.timeline({
+        paused: true,
+        onComplete: () => {
+          root.current.classList.add('is-ready')
+          finished.current?.()
+        },
+      })
 
       q('.blocks__box').forEach((box, index) => {
         const shape = SHAPES[index]
