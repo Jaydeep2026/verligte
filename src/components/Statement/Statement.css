@@ -1,7 +1,7 @@
 .stm {
   padding: clamp(3.75rem, 8vw, 7.5rem) var(--pad);
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
+  grid-template-columns: 1.2fr 1fr;
   gap: clamp(1.5rem, 4vw, 4rem);
   align-items: center;
 }

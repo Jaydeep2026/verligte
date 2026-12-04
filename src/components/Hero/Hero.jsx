@@ -94,7 +94,6 @@ export default function Hero({ revealed }) {
         <HeroBlocks revealed={revealed} onDone={() => setBlocksDone(true)} />
       </div>
 
-      <span className="hero__badge mono"># Web design &amp; development</span>
     </section>
   )
 }

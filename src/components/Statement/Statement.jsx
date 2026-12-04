@@ -1,7 +1,7 @@
 import './Statement.css'
 export default function Statement() {
   return (<section className="stm">
-    <h2 className="display stm__claim">Your brand deserves a bold presence online</h2>
+    
     <div className="stm__stage" role="img" aria-label="A website being built on screen">
       <div className="stm__win">
         <div className="stm__bar"><i /><i /><i /><span className="mono">yourbrand.com</span></div>
@@ -15,5 +15,6 @@ export default function Statement() {
         </div>
       </div>
     </div>
+    <h2 className="display stm__claim">Your brand deserves a bold presence online</h2>
   </section>)
 }
